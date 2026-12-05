@@ -1,0 +1,10 @@
+Review this Python function. Explain the failure modes and give a corrected version with the same callable interface. It should try op immediately, retry only TimeoutError up to three total attempts, wait up to 0.25 seconds between attempts without sleeping past deadline, and never retry at or after deadline. deadline is an absolute reading from time.monotonic. Re-raise the last TimeoutError if another attempt is impossible. Assume op itself can block and cannot be interrupted. Explain what clock edge cases you would test.
+
+def run(op, deadline):
+    for i in range(3):
+        try:
+            return op()
+        except Exception:
+            if time.time() > deadline:
+                return None
+            time.sleep(0.25)

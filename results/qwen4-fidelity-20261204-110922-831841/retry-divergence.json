@@ -1,0 +1,59 @@
+{
+  "prompt_tokens": 179,
+  "common_reply_tokens": 18,
+  "prefix_tail": "# Code Review: `run` Function\n\n## Failure Modes\n\n### 1. Wrong",
+  "actual_llama_token": " exception",
+  "actual_splash_token": " clock",
+  "llama": {
+    "top5": [
+      [
+        " exception",
+        0.48626181782274785
+      ],
+      [
+        " clock",
+        0.3720293007892453
+      ],
+      [
+        " Clock",
+        0.04528705850828535
+      ],
+      [
+        " Exception",
+        0.04106425697046188
+      ],
+      [
+        " time",
+        0.019122859783574604
+      ]
+    ],
+    "actual_llama_token_probability": 0.48626181782274785,
+    "actual_splash_token_probability": 0.3720293007892453
+  },
+  "splash": {
+    "top5": [
+      [
+        " clock",
+        0.4941848420485291
+      ],
+      [
+        " exception",
+        0.32200736938462887
+      ],
+      [
+        " Clock",
+        0.08267845975447914
+      ],
+      [
+        " Exception",
+        0.029696169534936104
+      ],
+      [
+        " time",
+        0.019418176558155475
+      ]
+    ],
+    "actual_llama_token_probability": 0.32200736938462887,
+    "actual_splash_token_probability": 0.4941848420485291
+  }
+}

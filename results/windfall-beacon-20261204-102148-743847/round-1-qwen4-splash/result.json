@@ -1,0 +1,143 @@
+{
+  "engine": "qwen4-splash",
+  "round": 1,
+  "pass": false,
+  "elapsed_s": 313.062,
+  "opencode_started_ms": 1796397721997,
+  "exit_code": 1,
+  "timed_out": false,
+  "files": [
+    "index.html"
+  ],
+  "saves": [
+    {
+      "path": "saves/001",
+      "elapsed_s": 118.747
+    },
+    {
+      "path": "saves/002",
+      "elapsed_s": 201.228
+    },
+    {
+      "path": "saves/003",
+      "elapsed_s": 278.205
+    },
+    {
+      "path": "saves/004",
+      "elapsed_s": 300.734
+    }
+  ],
+  "steps": [
+    {
+      "reason": "tool-calls",
+      "tokens": {
+        "total": 13312,
+        "input": 3284,
+        "output": 10028,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 0
+        }
+      }
+    },
+    {
+      "reason": "tool-calls",
+      "tokens": {
+        "total": 20812,
+        "input": 10065,
+        "output": 7483,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 3264
+        }
+      }
+    },
+    {
+      "reason": "tool-calls",
+      "tokens": {
+        "total": 30360,
+        "input": 7517,
+        "output": 9531,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 13312
+        }
+      }
+    },
+    {
+      "reason": "tool-calls",
+      "tokens": {
+        "total": 30954,
+        "input": 9577,
+        "output": 577,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 20800
+        }
+      }
+    },
+    {
+      "reason": "length",
+      "tokens": {
+        "total": 32768,
+        "input": 602,
+        "output": 1798,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 30368
+        }
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "write",
+      "status": "completed"
+    },
+    {
+      "name": "write",
+      "status": "completed"
+    },
+    {
+      "name": "write",
+      "status": "completed"
+    },
+    {
+      "name": "edit",
+      "status": "completed"
+    },
+    {
+      "name": "write",
+      "status": "error"
+    }
+  ],
+  "errors": [
+    {
+      "name": "ContextOverflowError",
+      "data": {
+        "message": "prompt exceeds the context window: 32837 tokens > 32767 maximum input tokens",
+        "responseBody": "{\"error\":{\"message\":\"prompt exceeds the context window: 32837 tokens > 32767 maximum input tokens\",\"type\":\"invalid_request_error\",\"code\":\"context_length_exceeded\"}}"
+      }
+    }
+  ],
+  "browser": {
+    "browser": "158.0.8127.108",
+    "pass": false,
+    "checks": [
+      "Starts with three unlit beacons and a visible counter.",
+      "Space out of range leaves the beacons unlit.",
+      "Left and right turn the skiff, and up propels it."
+    ],
+    "page_errors": [],
+    "external_requests": [],
+    "policy_violations": [],
+    "steering": "turn-and-thrust",
+    "error": "The skiff could not steer within range of beacon 1."
+  },
+  "first_playable": null
+}

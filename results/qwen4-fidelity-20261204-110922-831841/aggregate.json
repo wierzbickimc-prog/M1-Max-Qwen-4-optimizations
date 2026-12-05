@@ -1,0 +1,7 @@
+{
+  "positions": 516,
+  "top1_agreement": 0.9709302325581395,
+  "llama_perplexity": 3.200611909280274,
+  "splash_perplexity": 3.1842217488509412,
+  "mean_kl_llama_to_splash": 0.006666539171167497
+}

@@ -1,0 +1,71 @@
+{
+  "started_at": "2026-12-02T18:39:30.783729-05:00",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "context": 4096,
+  "max_tokens": 400,
+  "rounds": 2,
+  "temperature": 0,
+  "reasoning_effort": "none",
+  "prompts": {
+    "01-merge-intervals": "Implement merge_intervals(intervals) in Python. The input is a list of pairs of integer endpoints for closed intervals, in any order, with start <= end. Merge overlapping intervals, including intervals sharing an endpoint. Return the result ordered by start as a list of tuples, leave the input unchanged, and handle an empty list. Explain the invariant and time and space complexity. Include tests covering unsorted input, containment, touching intervals, disjoint intervals, and empty input.",
+    "02-retry-deadline": "Review this Python function. Explain the failure modes and give a corrected version with the same callable interface. It should try op immediately, retry only TimeoutError up to three total attempts, wait up to 0.25 seconds between attempts without sleeping past deadline, and never retry at or after deadline. deadline is an absolute reading from time.monotonic. Re-raise the last TimeoutError if another attempt is impossible. Assume op itself can block and cannot be interrupted. Explain what clock edge cases you would test.\n\ndef run(op, deadline):\n    for i in range(3):\n        try:\n            return op()\n        except Exception:\n            if time.time() > deadline:\n                return None\n            time.sleep(0.25)",
+    "03-transaction": "Review this SQLite helper and propose a corrected implementation. Assume Python sqlite3 with implicit transactions disabled, an existing accounts(id INTEGER PRIMARY KEY, balance INTEGER NOT NULL) table, and a connection without an open transaction. A transfer must reject nonpositive amounts and self-transfers, require both accounts, prevent overdrafts, and update both balances or neither, even with concurrent writers. Include parameterized SQL and explain how failures are handled.\n\ndef transfer(conn, sender, recipient, amount):\n    balance = conn.execute(\"SELECT balance FROM accounts WHERE id = ?\", (sender,)).fetchone()[0]\n    if balance >= amount:\n        conn.execute(\"UPDATE accounts SET balance = balance - ? WHERE id = ?\", (amount, sender))\n        conn.execute(\"UPDATE accounts SET balance = balance + ? WHERE id = ?\", (amount, recipient))"
+  },
+  "engines": {
+    "splash-q2": {
+      "command": [
+        "~/Desktop/Local LLM Bench/.local/splash/python/bin/python3",
+        "-u",
+        "~/Desktop/Local LLM Bench/.local/splash/install/launcher.py",
+        "serve",
+        "--model",
+        "local/flash-next-q2",
+        "--model-dir",
+        "~/DwarfStar/models/flash-next/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf",
+        "--draft-model",
+        "~/Desktop/Local LLM Bench/.local/flash-next-dflash2",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8181",
+        "--max-context",
+        "4096",
+        "--max-concurrent-requests",
+        "1",
+        "--max-cache-disk",
+        "0",
+        "--weights",
+        "auto",
+        "--idle-release",
+        "off"
+      ],
+      "model_id": "local/flash-next-q2",
+      "version": "Splash 1.7.5-m1",
+      "draft_revision": "a22a1744e85c17364dcc54a6a420af7135d4c7f6"
+    },
+    "dwarf-q2": {
+      "command": [
+        "~/Desktop/Local LLM Bench/.local/ds4-fork/ds4-server",
+        "--metal",
+        "--mtp",
+        "--ctx",
+        "4096",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8182",
+        "--prefill-chunk",
+        "1024",
+        "-m",
+        "~/DwarfStar/models/flash-next/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf"
+      ],
+      "model_id": "qwen3.8-flash-next-chat",
+      "revision": "31a6c7321876f483bd7e14235d6a43f2f64a6753",
+      "environment": {
+        "DS4_QWEN_NGRAM_GGUF": "~/DwarfStar/models/flash-next/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf",
+        "DS4_QWEN_MTP_GGUF": "~/DwarfStar/models/flash-next/Qwen3.8-Flash-Next-MTP-block.gguf",
+        "DS4_QWEN4_MOE_TAILS": "1"
+      }
+    }
+  }
+}

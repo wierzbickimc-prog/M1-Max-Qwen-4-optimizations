@@ -1,0 +1,16 @@
+engine,workload,requests,median_prompt_tok_s,median_decode_tok_s,median_ttft_s,median_elapsed_s,total_output_tokens
+splash-iq3-exact,RAG,6,330.61,56.99,14.52,15.2,430
+splash-iq3-exact,Python,3,225.28,43.0,0.75,21.44,2709
+splash-iq3-exact,one-shot game,1,290.97,45.02,1.65,79.47,3504
+qwen4-mtp1,RAG,6,444.44,54.72,10.79,11.39,413
+qwen4-mtp1,Python,3,304.11,51.78,0.59,25.17,3915
+qwen4-mtp1,one-shot game,1,433.0,52.7,1.13,38.34,1960
+qwen4-splash-mlx,RAG,6,679.32,88.08,7.07,7.44,381
+qwen4-splash-mlx,Python,3,469.33,78.67,0.38,14.15,3628
+qwen4-splash-mlx,one-shot game,1,576.4,80.46,0.85,27.88,2176
+qwen4-mtp1,agent build,4,,54.44,,,
+qwen4-mtp1,agent repair,69,,52.83,,,
+qwen4-splash-mlx,agent build,4,,74.45,,,
+qwen4-splash-mlx,agent repair,35,,170.3,,,
+splash-iq3-exact,agent build,3,,36.7,,,
+splash-iq3-exact,agent repair,5,,52.2,,,

@@ -1,0 +1,3 @@
+{"source": "results/20261204-114005-945969/results.jsonl", "engine": "qwen4-mtp1", "prompt": "01-merge-intervals", "round": 1, "implementation": "first", "passed": false, "issue": "AssertionError: merge result for [[1, 2], [7, 9]]", "finish_reason": "stop"}
+{"source": "results/20261204-114005-945969/results.jsonl", "engine": "qwen4-mtp1", "prompt": "02-retry-deadline", "round": 1, "implementation": "first", "passed": true, "issue": null, "finish_reason": "stop"}
+{"source": "results/20261204-114005-945969/results.jsonl", "engine": "qwen4-mtp1", "prompt": "03-transaction", "round": 1, "implementation": "first", "passed": true, "issue": null, "finish_reason": "stop"}

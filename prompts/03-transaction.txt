@@ -1,0 +1,7 @@
+Review this SQLite helper and propose a corrected implementation. Assume Python sqlite3 with implicit transactions disabled, an existing accounts(id INTEGER PRIMARY KEY, balance INTEGER NOT NULL) table, and a connection without an open transaction. A transfer must reject nonpositive amounts and self-transfers, require both accounts, prevent overdrafts, and update both balances or neither, even with concurrent writers. Include parameterized SQL and explain how failures are handled.
+
+def transfer(conn, sender, recipient, amount):
+    balance = conn.execute("SELECT balance FROM accounts WHERE id = ?", (sender,)).fetchone()[0]
+    if balance >= amount:
+        conn.execute("UPDATE accounts SET balance = balance - ? WHERE id = ?", (amount, sender))
+        conn.execute("UPDATE accounts SET balance = balance + ? WHERE id = ?", (amount, recipient))

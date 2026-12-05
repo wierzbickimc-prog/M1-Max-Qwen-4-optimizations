@@ -1,0 +1,42 @@
+[
+  {
+    "sample": "02-retry-deadline",
+    "tokens": 156,
+    "identical_raw": true,
+    "native_chat_tokens": 179,
+    "compat_chat_tokens": 179,
+    "identical_chat": true
+  },
+  {
+    "sample": "03-transaction",
+    "tokens": 172,
+    "identical_raw": true,
+    "native_chat_tokens": 195,
+    "compat_chat_tokens": 195,
+    "identical_chat": true
+  },
+  {
+    "sample": "01-merge-intervals",
+    "tokens": 93,
+    "identical_raw": true,
+    "native_chat_tokens": 116,
+    "compat_chat_tokens": 116,
+    "identical_chat": true
+  },
+  {
+    "sample": "ledger",
+    "tokens": 12069,
+    "identical_raw": true,
+    "native_chat_tokens": 12092,
+    "compat_chat_tokens": 12092,
+    "identical_chat": true
+  },
+  {
+    "sample": "unicode_and_whitespace",
+    "tokens": 29,
+    "identical_raw": true,
+    "native_chat_tokens": 52,
+    "compat_chat_tokens": 52,
+    "identical_chat": true
+  }
+]
