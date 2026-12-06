@@ -113,6 +113,29 @@ python3 bench.py compare --engines qwen4-q4 qwen4-mtp1 qwen4-splash qwen4-splash
   --context 4096 --max-tokens 2048 --rounds 1
 ```
 
+## Game-building reasoning benchmark
+
+`game_bench.py` compares Qwen4 35B (Splash MLX) with Flash Next IQ3 (Splash, full precision) across their reasoning efforts. Each answer is one HTML game built from one prompt. Stop any SwiftBar server first, then run:
+
+```sh
+python3 game_bench.py
+```
+
+| Model | Cells | Sampling |
+| --- | --- | --- |
+| Both | `off` | Vendor instruct preset: temperature 0.7, top-p 0.8, top-k 20, min-p 0, presence penalty 1.5 |
+| Qwen4 | `low`, `high`, `xhigh` | Vendor thinking preset: temperature 1.0, top-p 0.95, top-k 20, min-p 0, presence penalty 0 |
+| Flash Next | `low`, `medium`, `xhigh` | Same thinking preset |
+| Both, opt-in | `off-pp0` | Instruct preset with presence penalty 0 |
+
+Presets come from the [Qwen4](https://huggingface.co/Qwen/Qwen4-35B-A3B) and [Flash Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) model cards. The default is three rounds (falling blocks, bomb grid, Sokoban) of eight cells, with a `--minutes 120` budget that only starts whole rounds. A fourth game, a 2048-style merge, is available through `--games`. Every thinking cell gets the same 8,192-token thinking cap, a 24,576-token output cap and a 750-second limit.
+
+Prompts in [games/](games/) state exact rules and a `window.game` hook. [games/check.cjs](games/check.cjs) scores 10 to 12 behavior checks per game with key presses in Chrome. The files in `games/reference/` pass all checks and exist to test the grader. Each run writes `results.jsonl`, `summary.md` and a blind `gallery.html` for visual scoring under `results/games-*`.
+
+Test the presence penalty separately with `python3 game_bench.py --cells off off-pp0`.
+
+[Results and recommendations from December 5, 2026](GAME_BENCH_RESULTS.md). `game_repair.py` gives failed answers one OpenCode repair attempt.
+
 ## Qwen3.8 Flash Next
 
 The Q2 runs use the same ISTA GSQ-RCO Q2_0 target shards. Splash uses DFlash2 and Dwarf Star uses MTP, so the measurements compare the two serving stacks as configured.
@@ -197,12 +220,16 @@ In Cline choose **OpenAI Compatible** and enter the matching Base URL and Model 
 
 SwiftBar uses `~/DwarfStar/launcher` and switches one server at a time on `http://127.0.0.1:8010/v1`.
 
-| SwiftBar profile | Context | Model ID |
-| --- | ---: | --- |
-| Qwen4 35B Splash MLX · Thinking Off / On | 262,144 tokens | `local/qwen4-35b-a3b-oq4e` |
-| Flash Next IQ3 · Thinking Off / On | 196,608 tokens | `local/flash-next-iq3` |
+| SwiftBar profile | Effort | Context | Model ID |
+| --- | --- | ---: | --- |
+| 1 · Qwen4 35B · Low | `low` | 262,144 tokens | `local/qwen4-35b-a3b-oq4e` |
+| 2 · Qwen4 35B · High | `high` | 262,144 tokens | `local/qwen4-35b-a3b-oq4e` |
+| 3 · Flash Next IQ3 · Medium | `medium` | 196,608 tokens | `local/flash-next-iq3` |
+| 4 · Flash Next IQ3 · XHigh | `xhigh` | 196,608 tokens | `local/flash-next-iq3` |
 
-OpenCode defaults to Qwen4 Splash MLX. When serving Flash Next through SwiftBar, select Flash Next IQ3 in OpenCode. Qwen4 llama.cpp remains available through the benchmark runner with its depth-1 Q4_0 draft. The unused Qwen4 Q8 MTP sidecar and the GGUF conversion of the Qwen4 DFlash2 draft were moved to Trash on December 4, 2026. Qwen4 Splash MLX uses the original DFlash2 safetensors draft.
+These are the four settings repeated in the [game benchmark](GAME_BENCH_RESULTS.md). All use temperature 1.0, top-p 0.95, top-k 20, min-p 0, presence penalty 0, repetition penalty 1.0 and a 16,384-token thinking cap. The server fixes the effort, so choose it in SwiftBar. OpenCode's reply limit is 32,768 tokens for both models. There is no thinking-off profile; the previous files are saved with the suffix `.bak-20261205-bench-best4`.
+
+OpenCode defaults to Qwen4. When serving Flash Next through SwiftBar, select Flash Next IQ3 in OpenCode. Qwen4 llama.cpp remains available through the benchmark runner with its depth-1 Q4_0 draft. The unused Qwen4 Q8 MTP sidecar and the GGUF conversion of the Qwen4 DFlash2 draft were moved to Trash on December 4, 2026. Qwen4 Splash MLX uses the original DFlash2 safetensors draft.
 
 ## Try higher quants
 

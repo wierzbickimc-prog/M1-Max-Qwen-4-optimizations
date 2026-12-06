@@ -1,0 +1,14 @@
+Build a Sokoban warehouse puzzle with your own theme.
+
+Rules: arrow keys move the player one cell. Walls block. Moving into a box pushes it one cell if the cell beyond is floor or goal; a box cannot be pushed into a wall or another box. A blocked move changes nothing. U undoes one successful move (unlimited history), restoring the counters. R restarts the current level and zeroes the counters. The level is solved when every box is on a goal; then show a completion message and ignore arrow keys. Ship a built-in starting level with at least two boxes that is solvable.
+
+Map characters: "#" wall, " " floor, "." goal, "$" box, "*" box on goal, "@" player, "+" player on goal.
+
+window.game.state() returns {map: string[] (same characters, same row lengths as loaded), moves: number, pushes: number, solved: boolean}. moves counts successful moves including pushes.
+window.game.load({map}) loads that level with zero counters. R then restarts this loaded level.
+
+Deliver the whole game as one self-contained HTML file using original procedural art (Canvas, DOM, CSS or SVG). Use no packages, external assets or network requests. It must be playable as soon as it opens at 1280x720. Make it look and feel like a finished game: a clear theme, readable HUD, visible controls, animation or feedback on actions, and distinct win and lose presentation where the rules have them.
+
+An automated tester drives the game with real key presses and reads window.game. window.game.state() must always reflect the live game immediately after a key press, even while animations are still playing, and input must never be dropped because an animation is running. window.game.load(setup) must replace the current game at once, clearing undo history, status and any end-of-game overlay, and redraw.
+
+Reply with the complete file in a single ```html code block.

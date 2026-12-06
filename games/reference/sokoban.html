@@ -1,0 +1,9 @@
+<!doctype html><pre id=v></pre><script>
+let level=["#######","#@ $ .#","# $ . #","#######"],walls,goals,boxes,p,moves,pushes,hist;const k=(r,c)=>r+","+c;
+function start(){walls=new Set;goals=new Set;boxes=new Set;moves=pushes=0;hist=[];level.forEach((s,r)=>[...s].forEach((ch,c)=>{const i=k(r,c);if(ch=="#")walls.add(i);if(".*+".includes(ch))goals.add(i);if("$*".includes(ch))boxes.add(i);if("@+".includes(ch))p=[r,c]}));draw()}
+const solved=()=>[...boxes].every(b=>goals.has(b));
+const map=()=>level.map((s,r)=>[...s].map((_,c)=>{const i=k(r,c),g=goals.has(i);return walls.has(i)?"#":boxes.has(i)?(g?"*":"$"):k(...p)==i?(g?"+":"@"):g?".":" "}).join(""));
+function draw(){v.textContent=map().join("\n")+(solved()?"\nSolved":"")}
+onkeydown=e=>{if(e.key=="r")return start();if(e.key=="u"&&hist.length){const h=hist.pop();p=h.p;boxes=h.b;moves=h.m;pushes=h.n}const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(d&&!solved()){const q=[p[0]+d[0],p[1]+d[1]],i=k(...q),j=k(q[0]+d[0],q[1]+d[1]);if(!walls.has(i)){const h={p,b:new Set(boxes),m:moves,n:pushes};if(boxes.has(i)){if(walls.has(j)||boxes.has(j))return;boxes.delete(i);boxes.add(j);pushes++}p=q;moves++;hist.push(h)}}draw()};
+window.game={state:()=>({map:map(),moves,pushes,solved:solved()}),load(s){level=s.map;start()}};start()
+</script>

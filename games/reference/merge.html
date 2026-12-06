@@ -1,0 +1,12 @@
+<!doctype html><pre id=v></pre><script>
+let b,score,status,spawns,hist;const E=()=>[0,1,2,3].map(()=>[0,0,0,0]);
+function rnd(){const f=[];b.forEach((r,i)=>r.forEach((v,j)=>v||f.push([i,j])));const[i,j]=f[Math.random()*f.length|0];b[i][j]=2}
+function neu(){b=E();score=0;status="playing";spawns=null;hist=[];rnd();rnd();draw()}
+function line(a){a=a.filter(x=>x);const o=[];for(let i=0;i<a.length;i++){if(a[i]===a[i+1]){o.push(a[i]*2);score+=a[i]*2;i++}else o.push(a[i])}while(o.length<4)o.push(0);return o}
+function move(d){const prev=[b.map(r=>r.slice()),score];const n=E();for(let k=0;k<4;k++){const at=i=>d=="Left"?[k,i]:d=="Right"?[k,3-i]:d=="Up"?[i,k]:[3-i,k];line([0,1,2,3].map(i=>{const[r,c]=at(i);return b[r][c]})).forEach((v,i)=>{const[r,c]=at(i);n[r][c]=v})}
+if(JSON.stringify(n)==JSON.stringify(b)){score=prev[1];return}hist.push(prev);b=n;if(spawns===null)rnd();else if(spawns.length){const s=spawns.shift();b[s.r][s.c]=s.v}
+if(b.flat().includes(2048))status="won";else if(!b.flat().includes(0)&&!b.some((r,i)=>r.some((v,j)=>v==r[j+1]||v==b[i+1]?.[j])))status="lost"}
+function draw(){v.textContent=b.join("\n")+"\n"+score+" "+status}
+onkeydown=e=>{if(e.key=="r")return neu();if(e.key=="u"&&hist.length){[b,score]=hist.pop();status="playing"}else if(e.key.startsWith("Arrow")&&status=="playing")move(e.key.slice(5));draw()};
+window.game={state:()=>({board:b.map(r=>r.slice()),score,status}),load(s){b=s.board.map(r=>r.slice());score=s.score;spawns=s.spawns.slice();status="playing";hist=[];draw()}};neu()
+</script>

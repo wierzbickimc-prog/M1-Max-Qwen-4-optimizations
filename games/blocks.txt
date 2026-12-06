@@ -1,0 +1,12 @@
+Build a falling-block puzzle with your own theme, using only the I, O and T pieces.
+
+Rules: the well is 10 columns by 20 rows, row 0 at the top. Spawn cells as [row, col]: I = [0,3],[0,4],[0,5],[0,6]; O = [0,4],[0,5],[1,4],[1,5]; T = [0,4],[1,3],[1,4],[1,5]. Left and Right move the piece, Down moves it one row, Up rotates it clockwise (reject a rotation that would leave the well or overlap; no wall kicks are required; O does not change; four rotations in open space return a piece to its original cells). A tick moves the piece down one row, or, if it cannot move down, locks it immediately and spawns the next piece. Space hard-drops: move to the lowest position, lock, spawn the next. After locking, remove every full row and shift the rows above down. Score for rows cleared by one lock: 1 = 100, 2 = 300, 3 = 500, 4 = 800; nothing else scores. If a newly spawned piece overlaps locked cells, status becomes "over" and input other than R is ignored. R starts a new game. In normal play pieces are random and gravity ticks automatically.
+
+window.game.state() returns {board: string[20] of 10 characters, "#" locked and "." empty (the falling piece is not included), piece: {type: "I"|"O"|"T", cells: [[row,col] x4]}, score: number, lines: number, status: "playing"|"over"}.
+window.game.load({board, queue}) sets the locked cells, zeroes score and lines, stops automatic gravity, spawns queue[0] as the current piece and takes later pieces from the rest of queue (repeat the last entry when exhausted). While loaded, gravity happens only through window.game.tick(). R returns to normal random play with automatic gravity.
+
+Deliver the whole game as one self-contained HTML file using original procedural art (Canvas, DOM, CSS or SVG). Use no packages, external assets or network requests. It must be playable as soon as it opens at 1280x720. Make it look and feel like a finished game: a clear theme, readable HUD, visible controls, animation or feedback on actions, and distinct win and lose presentation where the rules have them.
+
+An automated tester drives the game with real key presses and reads window.game. window.game.state() must always reflect the live game immediately after a key press, even while animations are still playing, and input must never be dropped because an animation is running. window.game.load(setup) must replace the current game at once, clearing undo history, status and any end-of-game overlay, and redraw.
+
+Reply with the complete file in a single ```html code block.

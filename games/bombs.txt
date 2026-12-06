@@ -1,0 +1,14 @@
+Build a grid bomb-puzzle game with your own theme.
+
+Rules: arrow keys move the player one cell. Walls, crates, enemies and bombs block movement (the player may step off a bomb just placed). Space places a bomb on the player's cell with fuse 3; at most two bombs may be active and a cell holds one bomb. Each tick lowers every fuse by 1; a bomb explodes on the tick its fuse reaches 0. A blast covers the bomb's cell and up to 2 cells in each of the four directions. A wall stops the blast and is unaffected. A crate is destroyed and stops the blast there. Enemies and the player in a blast are destroyed, and the blast continues past them. A bomb caught in a blast explodes during the same tick. Enemies do not move. If the player is destroyed, status becomes "lost" (even if enemies died too); otherwise when no enemies remain it becomes "won". After won or lost only R works. R restarts the current level. In normal play ticks happen automatically about every 600 ms. Ship a built-in level that can be won.
+
+Map characters: "#" wall, "." floor, "x" crate, "E" enemy, "@" player.
+
+window.game.state() returns {player: [row,col] or null once destroyed, bombs: [{r,c,fuse}], crates: [[row,col]], enemies: [[row,col]], status: "playing"|"won"|"lost"}.
+window.game.load({map}) loads that level and stops automatic ticking. While loaded, time advances only through window.game.tick(). R restarts the loaded level, still with manual ticks.
+
+Deliver the whole game as one self-contained HTML file using original procedural art (Canvas, DOM, CSS or SVG). Use no packages, external assets or network requests. It must be playable as soon as it opens at 1280x720. Make it look and feel like a finished game: a clear theme, readable HUD, visible controls, animation or feedback on actions, and distinct win and lose presentation where the rules have them.
+
+An automated tester drives the game with real key presses and reads window.game. window.game.state() must always reflect the live game immediately after a key press, even while animations are still playing, and input must never be dropped because an animation is running. window.game.load(setup) must replace the current game at once, clearing undo history, status and any end-of-game overlay, and redraw.
+
+Reply with the complete file in a single ```html code block.

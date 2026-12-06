@@ -1,0 +1,9 @@
+<!doctype html><pre id=v></pre><script>
+let level=["#######","#@...E#","#.#.#.#","#.....#","#######"],W,C,En,p,B,status,auto;const k=(r,c)=>r+","+c,u=s=>s.split(",").map(Number);
+function start(manual){W=new Set;C=new Set;En=new Set;B=new Map;status="playing";level.forEach((s,r)=>[...s].forEach((h,c)=>{const i=k(r,c);if(h=="#")W.add(i);if(h=="x")C.add(i);if(h=="E")En.add(i);if(h=="@")p=[r,c]}));clearInterval(auto);if(!manual)auto=setInterval(tick,600);window.m=manual;draw()}
+function tick(){if(status!="playing")return;const go=[];for(const[i,f]of B){B.set(i,f-1);if(f<=1)go.push(i)}const hit=new Set;while(go.length){const i=go.pop();if(!B.delete(i))continue;const[r,c]=u(i);const cells=[i];for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]])for(let n=1;n<3;n++){const j=k(r+dr*n,c+dc*n);if(W.has(j))break;cells.push(j);if(C.has(j)){break}}for(const j of cells){hit.add(j);if(B.has(j))go.push(j)}}
+for(const j of hit){C.delete(j);En.delete(j)}if(p&&hit.has(k(...p))){p=null;status="lost"}else if(!En.size)status="won";draw()}
+function draw(){v.textContent=status+" "+p}
+onkeydown=e=>{if(e.key=="r")return start(window.m);if(status!="playing")return;if(e.key==" "&&B.size<2&&!B.has(k(...p)))B.set(k(...p),3);const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(d){const q=[p[0]+d[0],p[1]+d[1]],i=k(...q);if(!W.has(i)&&!C.has(i)&&!En.has(i)&&!B.has(i))p=q}draw()};
+window.game={state:()=>({player:p&&p.slice(),bombs:[...B].map(([i,f])=>{const[r,c]=u(i);return{r,c,fuse:f}}),crates:[...C].map(u),enemies:[...En].map(u),status}),load(s){level=s.map;start(true)},tick};start(false)
+</script>

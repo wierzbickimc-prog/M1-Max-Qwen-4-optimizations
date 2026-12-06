@@ -1,0 +1,14 @@
+<!doctype html><pre id=v></pre><script>
+const S={I:[[0,3],[0,4],[0,5],[0,6]],O:[[0,4],[0,5],[1,4],[1,5]],T:[[0,4],[1,3],[1,4],[1,5]]};let b,piece,q,score,lines,status,auto;
+const fits=c=>c.every(([r,x])=>r>=0&&r<20&&x>=0&&x<10&&b[r][x]==".");
+function next(){const t=q?(q.length>1?q.shift():q[0]):"IOT"[Math.random()*3|0];piece={type:t,cells:S[t].map(c=>c.slice())};if(!fits(piece.cells))status="over"}
+function begin(board,queue){b=board;q=queue;score=lines=0;status="playing";next();draw();clearInterval(auto);if(!queue)auto=setInterval(()=>tick(),700)}
+const shift=(dr,dc)=>{const n=piece.cells.map(([r,c])=>[r+dr,c+dc]);if(!fits(n))return false;piece.cells=n;return true};
+function lock(){piece.cells.forEach(([r,c])=>b[r]=b[r].slice(0,c)+"#"+b[r].slice(c+1));const keep=b.filter(r=>r.includes("."));const n=20-keep.length;lines+=n;score+=[0,100,300,500,800][n];b=[...Array(n).fill(".........."),...keep];next()}
+function tick(){if(status=="playing"&&!shift(1,0))lock();draw()}
+function rot(){if(piece.type=="O")return;const c=piece.cells;const mr=Math.round(c.reduce((a,x)=>a+x[0],0)/4),mc=Math.round(c.reduce((a,x)=>a+x[1],0)/4);if(piece.type=="I"){const flat=c[0][0]==c[1][0];const n=flat?[0,1,2,3].map(i=>[c[0][0]+i-1,Math.min(...c.map(x=>x[1]))+2]):[0,1,2,3].map(i=>[Math.min(...c.map(x=>x[0]))+1,c[0][1]+i-2]);if(fits(n))piece.cells=n;return}
+const pv=c.find(a=>c.filter(x=>Math.abs(x[0]-a[0])+Math.abs(x[1]-a[1])==1).length==3);const n=c.map(([r,x])=>[pv[0]+(x-pv[1]),pv[1]-(r-pv[0])]);if(fits(n))piece.cells=n}
+function draw(){v.textContent=b.join("\n")+"\n"+score}
+onkeydown=e=>{const k=e.key;if(k=="r")return begin(Array(20).fill(".........."),null);if(status!="playing")return;if(k=="ArrowLeft")shift(0,-1);if(k=="ArrowRight")shift(0,1);if(k=="ArrowDown")shift(1,0);if(k=="ArrowUp")rot();if(k==" "){while(shift(1,0));lock()}draw()};
+window.game={state:()=>({board:b.slice(),piece:JSON.parse(JSON.stringify(piece)),score,lines,status}),load(s){begin(s.board.slice(),s.queue.slice())},tick};begin(Array(20).fill(".........."),null)
+</script>

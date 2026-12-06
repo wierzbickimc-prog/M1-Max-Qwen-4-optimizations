@@ -1,0 +1,230 @@
+{
+  "minutes": 600,
+  "rounds": 4,
+  "models": [
+    "qwen4",
+    "flash"
+  ],
+  "cells": [
+    "qwen4:low",
+    "qwen4:high",
+    "flash:medium",
+    "flash:xhigh"
+  ],
+  "seed_base": 2000,
+  "regrade": null,
+  "games": [
+    "blocks",
+    "bombs",
+    "sokoban",
+    "merge"
+  ],
+  "context": 49152,
+  "max_tokens": 32768,
+  "think_budget": 16384,
+  "timeout": 1200,
+  "started_at": "2026-12-05T16:44:27.274627-05:00",
+  "cell_definitions": [
+    {
+      "model": "qwen4",
+      "cell": "off",
+      "effort": "none",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "model": "qwen4",
+      "cell": "off-pp0",
+      "effort": "none",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "model": "qwen4",
+      "cell": "low",
+      "effort": "low",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "model": "qwen4",
+      "cell": "high",
+      "effort": "high",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "model": "qwen4",
+      "cell": "xhigh",
+      "effort": "xhigh",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "model": "flash",
+      "cell": "off",
+      "effort": "none",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "model": "flash",
+      "cell": "off-pp0",
+      "effort": "none",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "model": "flash",
+      "cell": "low",
+      "effort": "low",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "model": "flash",
+      "cell": "medium",
+      "effort": "medium",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0
+      }
+    },
+    {
+      "model": "flash",
+      "cell": "xhigh",
+      "effort": "xhigh",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0
+      }
+    }
+  ],
+  "prompts": {
+    "blocks": "Build a falling-block puzzle with your own theme, using only the I, O and T pieces.\n\nRules: the well is 10 columns by 20 rows, row 0 at the top. Spawn cells as [row, col]: I = [0,3],[0,4],[0,5],[0,6]; O = [0,4],[0,5],[1,4],[1,5]; T = [0,4],[1,3],[1,4],[1,5]. Left and Right move the piece, Down moves it one row, Up rotates it clockwise (reject a rotation that would leave the well or overlap; no wall kicks are required; O does not change; four rotations in open space return a piece to its original cells). A tick moves the piece down one row, or, if it cannot move down, locks it immediately and spawns the next piece. Space hard-drops: move to the lowest position, lock, spawn the next. After locking, remove every full row and shift the rows above down. Score for rows cleared by one lock: 1 = 100, 2 = 300, 3 = 500, 4 = 800; nothing else scores. If a newly spawned piece overlaps locked cells, status becomes \"over\" and input other than R is ignored. R starts a new game. In normal play pieces are random and gravity ticks automatically.\n\nwindow.game.state() returns {board: string[20] of 10 characters, \"#\" locked and \".\" empty (the falling piece is not included), piece: {type: \"I\"|\"O\"|\"T\", cells: [[row,col] x4]}, score: number, lines: number, status: \"playing\"|\"over\"}.\nwindow.game.load({board, queue}) sets the locked cells, zeroes score and lines, stops automatic gravity, spawns queue[0] as the current piece and takes later pieces from the rest of queue (repeat the last entry when exhausted). While loaded, gravity happens only through window.game.tick(). R returns to normal random play with automatic gravity.\n\nDeliver the whole game as one self-contained HTML file using original procedural art (Canvas, DOM, CSS or SVG). Use no packages, external assets or network requests. It must be playable as soon as it opens at 1280x720. Make it look and feel like a finished game: a clear theme, readable HUD, visible controls, animation or feedback on actions, and distinct win and lose presentation where the rules have them.\n\nAn automated tester drives the game with real key presses and reads window.game. window.game.state() must always reflect the live game immediately after a key press, even while animations are still playing, and input must never be dropped because an animation is running. window.game.load(setup) must replace the current game at once, clearing undo history, status and any end-of-game overlay, and redraw.\n\nReply with the complete file in a single ```html code block.\n",
+    "bombs": "Build a grid bomb-puzzle game with your own theme.\n\nRules: arrow keys move the player one cell. Walls, crates, enemies and bombs block movement (the player may step off a bomb just placed). Space places a bomb on the player's cell with fuse 3; at most two bombs may be active and a cell holds one bomb. Each tick lowers every fuse by 1; a bomb explodes on the tick its fuse reaches 0. A blast covers the bomb's cell and up to 2 cells in each of the four directions. A wall stops the blast and is unaffected. A crate is destroyed and stops the blast there. Enemies and the player in a blast are destroyed, and the blast continues past them. A bomb caught in a blast explodes during the same tick. Enemies do not move. If the player is destroyed, status becomes \"lost\" (even if enemies died too); otherwise when no enemies remain it becomes \"won\". After won or lost only R works. R restarts the current level. In normal play ticks happen automatically about every 600 ms. Ship a built-in level that can be won.\n\nMap characters: \"#\" wall, \".\" floor, \"x\" crate, \"E\" enemy, \"@\" player.\n\nwindow.game.state() returns {player: [row,col] or null once destroyed, bombs: [{r,c,fuse}], crates: [[row,col]], enemies: [[row,col]], status: \"playing\"|\"won\"|\"lost\"}.\nwindow.game.load({map}) loads that level and stops automatic ticking. While loaded, time advances only through window.game.tick(). R restarts the loaded level, still with manual ticks.\n\nDeliver the whole game as one self-contained HTML file using original procedural art (Canvas, DOM, CSS or SVG). Use no packages, external assets or network requests. It must be playable as soon as it opens at 1280x720. Make it look and feel like a finished game: a clear theme, readable HUD, visible controls, animation or feedback on actions, and distinct win and lose presentation where the rules have them.\n\nAn automated tester drives the game with real key presses and reads window.game. window.game.state() must always reflect the live game immediately after a key press, even while animations are still playing, and input must never be dropped because an animation is running. window.game.load(setup) must replace the current game at once, clearing undo history, status and any end-of-game overlay, and redraw.\n\nReply with the complete file in a single ```html code block.\n",
+    "sokoban": "Build a Sokoban warehouse puzzle with your own theme.\n\nRules: arrow keys move the player one cell. Walls block. Moving into a box pushes it one cell if the cell beyond is floor or goal; a box cannot be pushed into a wall or another box. A blocked move changes nothing. U undoes one successful move (unlimited history), restoring the counters. R restarts the current level and zeroes the counters. The level is solved when every box is on a goal; then show a completion message and ignore arrow keys. Ship a built-in starting level with at least two boxes that is solvable.\n\nMap characters: \"#\" wall, \" \" floor, \".\" goal, \"$\" box, \"*\" box on goal, \"@\" player, \"+\" player on goal.\n\nwindow.game.state() returns {map: string[] (same characters, same row lengths as loaded), moves: number, pushes: number, solved: boolean}. moves counts successful moves including pushes.\nwindow.game.load({map}) loads that level with zero counters. R then restarts this loaded level.\n\nDeliver the whole game as one self-contained HTML file using original procedural art (Canvas, DOM, CSS or SVG). Use no packages, external assets or network requests. It must be playable as soon as it opens at 1280x720. Make it look and feel like a finished game: a clear theme, readable HUD, visible controls, animation or feedback on actions, and distinct win and lose presentation where the rules have them.\n\nAn automated tester drives the game with real key presses and reads window.game. window.game.state() must always reflect the live game immediately after a key press, even while animations are still playing, and input must never be dropped because an animation is running. window.game.load(setup) must replace the current game at once, clearing undo history, status and any end-of-game overlay, and redraw.\n\nReply with the complete file in a single ```html code block.\n",
+    "merge": "Build a 2048-style sliding merge puzzle with your own theme.\n\nRules: 4x4 board. A new game starts with exactly two tiles, each 2 or 4. Arrow keys slide all tiles. Equal tiles that collide merge into their sum, merging from the side being moved toward, and a tile merges at most once per move. Each merge adds the new tile's value to the score. A move that changes nothing is ignored: no new tile, no undo entry. After a move that changes the board, one new tile spawns on an empty cell (2 or 4). U undoes the last move, restoring board and score. R starts a new game. Reaching a 2048 tile sets status \"won\". A full board with no possible merge sets status \"lost\". No moves are accepted after won or lost.\n\nwindow.game.state() returns {board: number[4][4] (row first, 0 for empty), score: number, status: \"playing\"|\"won\"|\"lost\"}.\nwindow.game.load({board, score, spawns}) sets that position with status \"playing\". spawns is a list of {r, c, v}: each board-changing move takes the next entry and spawns exactly that tile; when the list is empty, nothing spawns. R returns to normal random play.\n\nDeliver the whole game as one self-contained HTML file using original procedural art (Canvas, DOM, CSS or SVG). Use no packages, external assets or network requests. It must be playable as soon as it opens at 1280x720. Make it look and feel like a finished game: a clear theme, readable HUD, visible controls, animation or feedback on actions, and distinct win and lose presentation where the rules have them.\n\nAn automated tester drives the game with real key presses and reads window.game. window.game.state() must always reflect the live game immediately after a key press, even while animations are still playing, and input must never be dropped because an animation is running. window.game.load(setup) must replace the current game at once, clearing undo history, status and any end-of-game overlay, and redraw.\n\nReply with the complete file in a single ```html code block.\n"
+  },
+  "launches": {
+    "qwen4": [
+      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/splash-m1/.venv/bin/python",
+      "-u",
+      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/splash-m1/install/launcher.py",
+      "serve",
+      "--model",
+      "local/qwen4-35b-a3b-oq4e",
+      "--model-dir",
+      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/mlx-serving/Qwen4-35B-A3B-oQ4e-mtp",
+      "--draft-model",
+      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/dflash2",
+      "--language-only",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8184",
+      "--max-context",
+      "49152",
+      "--max-concurrent-requests",
+      "1",
+      "--max-cache-disk",
+      "0",
+      "--idle-release",
+      "off",
+      "--weights",
+      "original",
+      "--kv-format",
+      "bf16",
+      "--cached-states",
+      "exact",
+      "--expert-memory",
+      "off"
+    ],
+    "flash": [
+      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/splash/python/bin/python3",
+      "-u",
+      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/splash/install/launcher.py",
+      "serve",
+      "--model",
+      "local/flash-next-iq3-exact",
+      "--model-dir",
+      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/iq3/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+      "--draft-model",
+      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/flash-next-dflash2",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8181",
+      "--max-context",
+      "49152",
+      "--max-concurrent-requests",
+      "1",
+      "--max-cache-disk",
+      "0",
+      "--idle-release",
+      "off",
+      "--weights",
+      "original",
+      "--kv-format",
+      "bf16",
+      "--cached-states",
+      "exact"
+    ]
+  }
+}
