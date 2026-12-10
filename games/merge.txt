@@ -1,0 +1,12 @@
+Build a 2048-style sliding merge puzzle with your own theme.
+
+Rules: 4x4 board. A new game starts with exactly two tiles, each 2 or 4. Arrow keys slide all tiles. Equal tiles that collide merge into their sum, merging from the side being moved toward, and a tile merges at most once per move. Each merge adds the new tile's value to the score. A move that changes nothing is ignored: no new tile, no undo entry. After a move that changes the board, one new tile spawns on an empty cell (2 or 4). U undoes the last move, restoring board and score. R starts a new game. Reaching a 2048 tile sets status "won". A full board with no possible merge sets status "lost". No moves are accepted after won or lost.
+
+window.game.state() returns {board: number[4][4] (row first, 0 for empty), score: number, status: "playing"|"won"|"lost"}.
+window.game.load({board, score, spawns}) sets that position with status "playing". spawns is a list of {r, c, v}: each board-changing move takes the next entry and spawns exactly that tile; when the list is empty, nothing spawns. R returns to normal random play.
+
+Deliver the whole game as one self-contained HTML file using original procedural art (Canvas, DOM, CSS or SVG). Use no packages, external assets or network requests. It must be playable as soon as it opens at 1280x720. Make it look and feel like a finished game: a clear theme, readable HUD, visible controls, animation or feedback on actions, and distinct win and lose presentation where the rules have them.
+
+An automated tester drives the game with real key presses and reads window.game. window.game.state() must always reflect the live game immediately after a key press, even while animations are still playing, and input must never be dropped because an animation is running. window.game.load(setup) must replace the current game at once, clearing undo history, status and any end-of-game overlay, and redraw.
+
+Reply with the complete file in a single ```html code block.

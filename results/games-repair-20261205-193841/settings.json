@@ -1,0 +1,15 @@
+{
+  "runs": [
+    "results/games-20261205-120219",
+    "results/games-20261205-164427"
+  ],
+  "cells": [
+    "qwen4:low",
+    "flash:medium"
+  ],
+  "limit": 4,
+  "context": 98304,
+  "max_tokens": 32768,
+  "think_budget": 8192,
+  "timeout": 900
+}
