@@ -1,16 +1,16 @@
 {
   "configs": {
     "swiftbar": [
-      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/splash-m1/.venv/bin/python",
+      "~/Desktop/Local LLM Bench/.local/qwen4/splash-m1/.venv/bin/python",
       "-u",
-      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/splash-m1/install/launcher.py",
+      "~/Desktop/Local LLM Bench/.local/qwen4/splash-m1/install/launcher.py",
       "serve",
       "--model",
       "local/qwen4-35b-a3b-oq4e",
       "--model-dir",
-      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/mlx-serving/Qwen4-35B-A3B-oQ4e-mtp",
+      "~/Desktop/Local LLM Bench/.local/qwen4/mlx-serving/Qwen4-35B-A3B-oQ4e-mtp",
       "--draft-model",
-      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/dflash2",
+      "~/Desktop/Local LLM Bench/.local/qwen4/dflash2",
       "--language-only",
       "--host",
       "127.0.0.1",
@@ -52,14 +52,14 @@
       "8184"
     ],
     "v180-inco": [
-      "/Users/michaelwierzbicki/Library/Application Support/Splash-M1/1.8.0-m1/python/bin/python3",
+      "~/Library/Application Support/Splash-M1/1.8.0-m1/python/bin/python3",
       "-u",
-      "/Users/michaelwierzbicki/Library/Application Support/Splash-M1/1.8.0-m1/install/launcher.py",
+      "~/Library/Application Support/Splash-M1/1.8.0-m1/install/launcher.py",
       "serve",
       "--model",
       "local/qwen4-35b-a3b-oq4e",
       "--model-dir",
-      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/mlx-serving/Qwen4-35B-A3B-oQ4e-mtp",
+      "~/Desktop/Local LLM Bench/.local/qwen4/mlx-serving/Qwen4-35B-A3B-oQ4e-mtp",
       "--language-only",
       "--host",
       "127.0.0.1",
@@ -100,7 +100,7 @@
       "--port",
       "8184",
       "--draft-model",
-      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/dflash2-inco"
+      "~/Desktop/Local LLM Bench/.local/qwen4/dflash2-inco"
     ]
   },
   "follow_ups": [
