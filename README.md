@@ -136,6 +136,25 @@ Test the presence penalty separately with `python3 game_bench.py --cells off off
 
 [Results and recommendations from December 5, 2026](GAME_BENCH_RESULTS.md). `game_repair.py` gives failed answers one OpenCode repair attempt.
 
+## Qwen4 speed study from December 9, 2026
+
+This study looked for more Qwen4 decode speed without changing outputs: same sampling, thinking effort, weights and KV precision. `splash_ab.py` builds each server configuration from the live SwiftBar launcher entry and changes only the flags it names, restarting servers every round in alternating order. `agent_turns.py` replays a tool-using, multi-turn conversation and reads each turn's cache use from the server log. Medians below come from three coding prompts with a 2,048-token cap (1,024 in Test 0). "Pooled" is total tokens over total decode time.
+
+**Where daily speed goes.** 1,963 logged SwiftBar requests decoded at 59–63 tok/s from 8K to 250K tokens of context. In Test 0 on 1.7.6, the bench flags reached 83.8 tok/s greedy. SwiftBar's server flags (3 lanes, 256K context, 36G cap) cost about 3–5%. The daily sampling preset and low-effort thinking brought it to 64.8 tok/s, because the draft's accepted tokens per cycle fell from 4.2 to 3.0. [Test 0](results/20261209-174708-test0/results.jsonl)
+
+| Change, with the SwiftBar sampling preset | Before | After | Cost |
+| --- | ---: | ---: | --- |
+| Splash 1.7.6-m1 → 1.8.0-m1 with Inco's DFlash2 draft, thinking low | 66.6 tok/s | 68.7 tok/s | none |
+| Same, thinking off | 76.6 tok/s | 78.0 tok/s | none |
+| Resident PLE table (`--ple-memory off`) on 1.7.6, thinking low | 66.8 tok/s | 70.4 tok/s | `--max-memory 48G` |
+| Same, thinking off | 76.0 tok/s | 75.1 tok/s | `--max-memory 48G` |
+
+Each decode gain is within the spread between rounds. With RadixArk's draft, 1.8.0 was 2% slower than 1.7.6. Under the 36G cap, a resident PLE table leaves 106K tokens of context and one lane, so the server refuses `--max-context 262144`. In the agent replay, 1.8.0 prefilled none of the previous reply again (1.7.6 averaged 77 tokens a turn), and its slowest follow-up TTFT fell from 2.6 to 0.4 s. Its median TTFT stayed at 0.3 s. Greedy answers differ between runs on both builds, so text comparison cannot check determinism. [Upgrade A/B](results/20261209-182031-upgrade180/results.jsonl) · [Agent replay](results/20261209-192918-agent180/results.jsonl) · [Resident PLE](results/20261209-200338-ple/results.jsonl)
+
+In the upgrade A/B, another job used the GPU from 19:01. Leave out round 3 of `v180-radix-engine` and `v180-inco-engine` from those results, and in the agent replay round 2 of `v180-inco` overlapped it as well. The resident PLE results record an `other_gpu_job` flag; no request overlapped.
+
+Since December 10, both Qwen4 SwiftBar profiles run Splash 1.8.0-m1 with Inco's draft and otherwise unchanged flags. Because `splash_ab.py` reads the live launcher entry, its `swiftbar` configuration now means 1.8.0. Each run's `settings.json` records the exact commands.
+
 ## Qwen3.8 Flash Next
 
 The Q2 runs use the same ISTA GSQ-RCO Q2_0 target shards. Splash uses DFlash2 and Dwarf Star uses MTP, so the measurements compare the two serving stacks as configured.
@@ -259,6 +278,8 @@ IQ3 and Q4 are optional downloads. The baseline uses the existing model director
 | --- | --- |
 | [Splash M1/M2](https://github.com/paperniuk/splash/releases/tag/1.7.5-m1) | `1.7.5-m1`, release archive SHA-256 `fc445fd239ed1b7d9565c7b09db7166fe3f0f0bcc182b50a780eab754ebe22d3` |
 | [Splash DFlash2 draft](https://huggingface.co/incoai/Qwen3.8-Flash-Next-DFlash2/tree/a22a1744e85c17364dcc54a6a420af7135d4c7f6) | `a22a1744e85c17364dcc54a6a420af7135d4c7f6` |
+| [Splash M1/M2 for Qwen4](https://github.com/paperniuk/splash/releases/tag/1.8.0-m1) | `1.8.0-m1` in `~/Library/Application Support/Splash-M1`, archive checked by the installer's SHA-256; engine SHA-256 `e8f172398fb781dfe52250048b7131f3d560643775ff66416b2d9c0accbcc14b` |
+| [Inco Qwen4 DFlash2 draft](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2/tree/c5a9152602aa9af9165e518f1df3aa09688217fe) | `c5a9152602aa9af9165e518f1df3aa09688217fe`, in `.local/qwen4/dflash2-inco` |
 | [Dwarf Star fork](https://github.com/paperniuk/ds4/tree/31a6c7321876f483bd7e14235d6a43f2f64a6753) | `31a6c7321876f483bd7e14235d6a43f2f64a6753` |
 | [Upstream Dwarf Star](https://github.com/antirez/ds4/tree/b3f50180ec2c7324892be1f50bc83555ccb8d5e7) | `b3f50180ec2c7324892be1f50bc83555ccb8d5e7` |
 

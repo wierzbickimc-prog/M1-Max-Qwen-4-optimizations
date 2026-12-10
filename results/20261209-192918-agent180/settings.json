@@ -1,0 +1,151 @@
+{
+  "configs": {
+    "swiftbar": [
+      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/splash-m1/.venv/bin/python",
+      "-u",
+      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/splash-m1/install/launcher.py",
+      "serve",
+      "--model",
+      "local/qwen4-35b-a3b-oq4e",
+      "--model-dir",
+      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/mlx-serving/Qwen4-35B-A3B-oQ4e-mtp",
+      "--draft-model",
+      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/dflash2",
+      "--language-only",
+      "--host",
+      "127.0.0.1",
+      "--max-memory",
+      "36G",
+      "--max-context",
+      "262144",
+      "--max-concurrent-requests",
+      "3",
+      "--max-cache-disk",
+      "0",
+      "--idle-release",
+      "30m",
+      "--weights",
+      "original",
+      "--kv-format",
+      "bf16",
+      "--cached-states",
+      "exact",
+      "--expert-memory",
+      "off",
+      "--reasoning-effort",
+      "low",
+      "--sampling-default",
+      "temperature=1.0",
+      "--sampling-default",
+      "top_p=0.95",
+      "--sampling-default",
+      "top_k=20",
+      "--sampling-default",
+      "min_p=0.0",
+      "--sampling-default",
+      "presence_penalty=0.0",
+      "--sampling-default",
+      "repetition_penalty=1.0",
+      "--thinking-token-budget",
+      "16384",
+      "--port",
+      "8184"
+    ],
+    "v180-inco": [
+      "/Users/michaelwierzbicki/Library/Application Support/Splash-M1/1.8.0-m1/python/bin/python3",
+      "-u",
+      "/Users/michaelwierzbicki/Library/Application Support/Splash-M1/1.8.0-m1/install/launcher.py",
+      "serve",
+      "--model",
+      "local/qwen4-35b-a3b-oq4e",
+      "--model-dir",
+      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/mlx-serving/Qwen4-35B-A3B-oQ4e-mtp",
+      "--language-only",
+      "--host",
+      "127.0.0.1",
+      "--max-memory",
+      "36G",
+      "--max-context",
+      "262144",
+      "--max-concurrent-requests",
+      "3",
+      "--max-cache-disk",
+      "0",
+      "--idle-release",
+      "30m",
+      "--weights",
+      "original",
+      "--kv-format",
+      "bf16",
+      "--cached-states",
+      "exact",
+      "--expert-memory",
+      "off",
+      "--reasoning-effort",
+      "low",
+      "--sampling-default",
+      "temperature=1.0",
+      "--sampling-default",
+      "top_p=0.95",
+      "--sampling-default",
+      "top_k=20",
+      "--sampling-default",
+      "min_p=0.0",
+      "--sampling-default",
+      "presence_penalty=0.0",
+      "--sampling-default",
+      "repetition_penalty=1.0",
+      "--thinking-token-budget",
+      "16384",
+      "--port",
+      "8184",
+      "--draft-model",
+      "/Users/michaelwierzbicki/Desktop/Local LLM Bench/.local/qwen4/dflash2-inco"
+    ]
+  },
+  "follow_ups": [
+    "Write validate_report to report_check.py and run the tests for it.",
+    "The test for duplicate fields fails with KeyError on line 41. Fix the function.",
+    "Add a test for an empty string and for trailing whitespace, then run the tests again.",
+    "Summarize what you changed in three bullet points.",
+    "Now also accept lowercase record IDs and explain any risk that introduces."
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read_file",
+        "description": "Read a text file from the workspace.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "run_tests",
+        "description": "Run the project's test suite and return its output.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "target"
+          ]
+        }
+      }
+    }
+  ]
+}
